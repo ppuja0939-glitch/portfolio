@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.name }} - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar / Profile Section -->
+        <aside class="sidebar">
+            <div class="profile-header">
+                <div class="avatar-placeholder">
+                    {{ data.name[0] }}
+                </div>
+                <h1>{{ data.name }}</h1>
+                <p class="role">{{ data.role }}</p>
+            </div>
+
+            <nav class="contacts">
+                <h3>Contact</h3>
+                <ul>
+                    <li>
+                        <span class="icon">📞</span>
+                        <a href="tel:{{ data.contacts.phone }}">{{ data.contacts.phone }}</a>
+                    </li>
+                    <li>
+                        <span class="icon">✉️</span>
+                        <a href="mailto:{{ data.contacts.email }}">{{ data.contacts.email }}</a>
+                    </li>
+                    <li>
+                        <span class="icon">🔗</span>
+                        <a href="{{ data.contacts.linkedin_url }}" target="_blank">LinkedIn</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- About Section -->
+            <section class="card about-card">
+                <h2>About Me</h2>
+                <p>{{ data.about }}</p>
+            </section>
+
+            <!-- Education Section -->
+            <section class="card education-card">
+                <h2>Education</h2>
+                <div class="timeline">
+                    {% for edu in data.education %}
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3 class="degree">{{ edu.degree }}</h3>
+                            <span class="year">{{ edu.year }}</span>
+                            <p class="institution">{{ edu.institution }}</p>
+                            <p class="score">{{ edu.score }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section class="card skills-card">
+                <h2>Skills</h2>
+                <div class="skills-grid">
+                    {% for skill in data.skills %}
+                    <span class="skill-tag">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Chatbot Interface -->
+    <div class="chat-widget">
+        <button id="chat-toggle-btn" class="chat-toggle-btn" aria-label="Open Chat">
+            💬
+        </button>
+        <div id="chat-container" class="chat-container hidden">
+            <div class="chat-header">
+                <h3>Ask AI about Puja</h3>
+                <button id="chat-close-btn" class="close-btn">×</button>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <div class="message bot-message">Hello! I'm Puja's AI assistant. Ask me anything about her skills or
+                    experience!</div>
+            </div>
+
+            <!-- Quick Questions -->
+            <div class="quick-questions">
+                <button class="chip" onclick="sendQuickMessage('Tell me about your skills')">Skills 💻</button>
+                <button class="chip" onclick="sendQuickMessage('Education details?')">Education 🎓</button>
+                <button class="chip" onclick="sendQuickMessage('How can I contact you?')">Contact 📞</button>
+                <button class="chip" onclick="sendQuickMessage('Tell me about yourself')">Bio 👋</button>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message..." aria-label="Type a message">
+                <button id="chat-send-btn">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+
+</html>
